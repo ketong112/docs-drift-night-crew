@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { scanTarget } from "../src/scan.mjs";
+import { extractLinks, scanTarget } from "../src/scan.mjs";
 import { applyFixes } from "../src/fix.mjs";
 import { runCycle } from "../src/crew.mjs";
 
@@ -12,6 +12,15 @@ function freshTarget() {
   cpSync(new URL("../sample", import.meta.url).pathname, dir, { recursive: true });
   return dir;
 }
+
+test("link extraction stays linear on malformed markdown", () => {
+  const malformed = `${"[".repeat(10000)}not a link`;
+  assert.deepEqual(extractLinks(malformed), []);
+  assert.deepEqual(
+    extractLinks("[one](docs/one.md) [bad](has space) [two](https://example.com)"),
+    ["docs/one.md", "https://example.com"],
+  );
+});
 
 test("scout finds drift in the sample", () => {
   const scan = scanTarget(freshTarget());

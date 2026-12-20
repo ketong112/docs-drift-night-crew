@@ -10,14 +10,48 @@ export function listMarkdown(root, dir = root, out = []) {
     if (statSync(full).isDirectory()) listMarkdown(root, full, out);
     else if (name.endsWith(".md")) out.push(relative(root, full));
   }
-  return out.sort();
+  return out.sort((left, right) => {
+    if (left < right) return -1;
+    if (left > right) return 1;
+    return 0;
+  });
 }
 
 export function extractLinks(text) {
   const links = [];
-  const pattern = /\[[^\]]*\]\(([^)\s]+)\)/g;
-  let match;
-  while ((match = pattern.exec(text)) !== null) links.push(match[1]);
+  let hasOpeningBracket = false;
+
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (char === "[") {
+      hasOpeningBracket = true;
+      continue;
+    }
+    if (char !== "]" || !hasOpeningBracket) continue;
+
+    hasOpeningBracket = false;
+    if (text[index + 1] !== "(") continue;
+
+    const linkStart = index + 2;
+    let linkEnd = linkStart;
+    while (
+      linkEnd < text.length &&
+      text[linkEnd] !== ")" &&
+      !/\s/.test(text[linkEnd])
+    ) {
+      linkEnd += 1;
+    }
+
+    if (linkEnd > linkStart && text[linkEnd] === ")") {
+      links.push(text.slice(linkStart, linkEnd));
+      index = linkEnd;
+    } else {
+      // Resume at the character that ended the candidate so a later
+      // well formed link in the same text is still found in one pass.
+      index = Math.max(index + 1, linkEnd - 1);
+    }
+  }
+
   return links;
 }
 

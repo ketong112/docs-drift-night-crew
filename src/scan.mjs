@@ -92,13 +92,16 @@ export function scanTarget(root) {
     text.split("\n").forEach((line, index) => {
       if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
       if (!inFence) {
-        const match = line.match(/^#{1,6}\s+(.+?)\s*#*\s*$/);
+        const match = line.match(/^#{1,6}\s+/);
         if (match) {
-          const heading = match[1].trim();
-          const key = heading.toLowerCase();
-          const entry = headings.get(key) ?? { file, heading, count: 0 };
-          entry.count += 1;
-          headings.set(key, entry);
+          let heading = line.slice(match[0].length).trim();
+          while (heading.endsWith("#")) heading = heading.slice(0, -1).trimEnd();
+          if (heading) {
+            const key = heading.toLowerCase();
+            const entry = headings.get(key) ?? { file, heading, count: 0 };
+            entry.count += 1;
+            headings.set(key, entry);
+          }
         }
       }
       if (/\b(TODO|FIXME)\b/.test(line)) {

@@ -21,8 +21,10 @@ export function extractLinks(text) {
   const links = [];
   let hasOpeningBracket = false;
 
-  for (let index = 0; index < text.length; index += 1) {
+  let index = 0;
+  while (index < text.length) {
     const char = text[index];
+    index += 1;
     if (char === "[") {
       hasOpeningBracket = true;
       continue;
@@ -30,9 +32,9 @@ export function extractLinks(text) {
     if (char !== "]" || !hasOpeningBracket) continue;
 
     hasOpeningBracket = false;
-    if (text[index + 1] !== "(") continue;
+    if (text[index] !== "(") continue;
 
-    const linkStart = index + 2;
+    const linkStart = index + 1;
     let linkEnd = linkStart;
     while (
       linkEnd < text.length &&
@@ -44,11 +46,11 @@ export function extractLinks(text) {
 
     if (linkEnd > linkStart && text[linkEnd] === ")") {
       links.push(text.slice(linkStart, linkEnd));
-      index = linkEnd;
+      index = linkEnd + 1;
     } else {
       // Resume at the character that ended the candidate so a later
       // well formed link in the same text is still found in one pass.
-      index = Math.max(index + 1, linkEnd - 1);
+      index = Math.max(index, linkEnd);
     }
   }
 

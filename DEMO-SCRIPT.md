@@ -31,3 +31,10 @@ Tunjukkan quality gate SonarQube Cloud lulus di branch main.
 ## Menit 2.50 sampai 3.00 Penutup
 
 Satu kalimat masalah, satu kalimat hasil, satu kalimat batas aman bahwa manusia tetap memeriksa sebelum merge.
+
+## Catatan rekaman Tirion 20 Desember 2026
+
+Model lokal yang terbukti tersambung ke Tirion adalah qwen2.5-coder lewat llama.cpp server resmi Tirion di loopback. Bukan Ollama Linux.
+Sesi headless 0,5b dan 1,5b belum menghasilkan tool call atau edit, jadi belum layak jadi bukti demo membangun.
+Rekaman demo hanya boleh dibuat sesudah satu sesi Tirion terlihat menghasilkan edit kode dan tes yang benar. Tunjukkan nama model, provider llamacpp, prompt persis, tool call, hasil tes, dan commit sesi itu.
+Prompt perluasan persis yang disiapkan adalah menambah missingHeadings pada scanTarget dan satu tes markdown tanpa heading. Jangan ubah prompt di tengah rekaman tanpa mencatatnya.

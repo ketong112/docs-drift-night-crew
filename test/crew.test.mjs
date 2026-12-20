@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, existsSync } from "node:fs";
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { extractLinks, scanTarget } from "../src/scan.mjs";
@@ -51,4 +51,11 @@ test("omega workflow runs end to end without a paid key", async () => {
   assert.match(log, /scout\.done/);
   assert.match(log, /verifier\.done/);
   assert.equal(scanTarget(dir).brokenLinks.length, 0);
+});
+
+test("scout reports duplicate headings outside code fences", () => {
+  const dir = freshTarget();
+  writeFileSync(join(dir, "dupes.md"), "# Setup\n\n## setup\n\n```\n# Setup\n```\n");
+  const scan = scanTarget(dir);
+  assert.deepEqual(scan.duplicateHeadings, [{ file: "dupes.md", heading: "Setup", count: 2 }]);
 });

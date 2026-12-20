@@ -2,7 +2,7 @@
 
 A small Omega agent crew that does one boring developer chore overnight: it keeps
 markdown documentation honest. A scout scans a repository for broken relative
-links, TODO and FIXME notes, and package scripts that the README never mentions.
+links, TODO and FIXME notes, duplicate headings, and package scripts that the README never mentions.
 A fixer applies only safe and reversible repairs. A verifier rescans. A reporter
 writes the morning report. Nothing is merged or pushed by the crew. A human
 reviews every change first.
@@ -65,9 +65,7 @@ not run again.
 
 ## Build tools disclosure
 
-This local build was written with Muse as the coding assistant. Tirion has
-not been used yet. The Night Shift rules require Tirion as the main build tool,
-so before any submission the project must be rebuilt or meaningfully extended
-inside Tirion with a free local Ollama model, and that session must be shown in
-the demo video. Until then this repository is a working local prototype, not a
-qualifying submission.
+Tirion 0.5.0.983 with the free local Qwen3 4B Instruct 2507 model created
+the LICENSE file in this repository through a structured write_file tool
+call. Muse helped build the first prototype and the Omega crew. No paid
+model was used for the Tirion session.

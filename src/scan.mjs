@@ -70,6 +70,7 @@ export function scanTarget(root) {
   }
   const brokenLinks = [];
   const todos = [];
+  const duplicateHeadings = [];
   for (const file of files) {
     const text = readFileSync(join(root, file), "utf8");
     for (const link of extractLinks(text)) {
@@ -86,11 +87,27 @@ export function scanTarget(root) {
         });
       }
     }
+    const headings = new Map();
+    let inFence = false;
     text.split("\n").forEach((line, index) => {
+      if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+      if (!inFence) {
+        const match = line.match(/^#{1,6}\s+(.+?)\s*#*\s*$/);
+        if (match) {
+          const heading = match[1].trim();
+          const key = heading.toLowerCase();
+          const entry = headings.get(key) ?? { file, heading, count: 0 };
+          entry.count += 1;
+          headings.set(key, entry);
+        }
+      }
       if (/\b(TODO|FIXME)\b/.test(line)) {
         todos.push({ file, line: index + 1, text: line.trim().slice(0, 120) });
       }
     });
+    for (const entry of headings.values()) {
+      if (entry.count > 1) duplicateHeadings.push(entry);
+    }
   }
   let undocumentedScripts = [];
   const pkgPath = join(root, "package.json");
@@ -103,5 +120,5 @@ export function scanTarget(root) {
     );
   }
   const docsFiles = files.filter((file) => file.startsWith("docs/"));
-  return { files, brokenLinks, todos, undocumentedScripts, docsFiles };
+  return { files, brokenLinks, todos, duplicateHeadings, undocumentedScripts, docsFiles };
 }

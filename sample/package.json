@@ -1,0 +1,1 @@
+{"name":"sample-app","private":true,"scripts":{"start":"node index.js","test":"node --test"}}

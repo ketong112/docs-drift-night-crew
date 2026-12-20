@@ -1,0 +1,30 @@
+$ node src/run.mjs --target demo-target --runs demo-runs
+{"ts":"2026-12-20T11:32:31.179Z","event":"cycle.start","target":"demo-target","provider":"deterministic-keyless"}
+{"ts":"2026-12-20T11:32:31.193Z","event":"checkpoint","phase":"after_superstep","superstep":0,"next":["scout"]}
+{"ts":"2026-12-20T11:32:31.197Z","event":"scout.start","target":"demo-target"}
+{"ts":"2026-12-20T11:32:31.198Z","event":"scout.done","files":3,"broken":1,"todos":2}
+{"ts":"2026-12-20T11:32:31.199Z","event":"checkpoint","phase":"after_superstep","superstep":1,"next":["fixer"]}
+{"ts":"2026-12-20T11:32:31.200Z","event":"fixer.start"}
+{"ts":"2026-12-20T11:32:31.201Z","event":"fixer.done","applied":["link README.md: ./usage.md -> ./docs/usage.md","docs index regenerated","scripts documented: start, test"]}
+{"ts":"2026-12-20T11:32:31.202Z","event":"checkpoint","phase":"after_superstep","superstep":2,"next":["verifier"]}
+{"ts":"2026-12-20T11:32:31.203Z","event":"verifier.done","files":4,"broken":0,"todos":2,"undocumented":0}
+{"ts":"2026-12-20T11:32:31.205Z","event":"checkpoint","phase":"after_superstep","superstep":3,"next":["reporter"]}
+{"ts":"2026-12-20T11:32:31.256Z","event":"checkpoint","phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-20T11:32:31.258Z","event":"checkpoint","phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-20T11:32:31.259Z","event":"checkpoint","phase":"finished","superstep":5,"next":[]}
+{"ts":"2026-12-20T11:32:31.260Z","event":"cycle.done","status":"succeeded"}
+{"ts":"2026-12-20T11:32:31.410Z","event":"memory.saved"}
+{"ts":"2026-12-20T11:32:31.410Z","event":"loop.cycle","cycle":1,"of":1,"status":"succeeded"}
+
+$ cat demo-runs/MORNING-REPORT.md
+# Morning report
+
+Morning report from the night crew. Scanned 4 markdown files. Fixed 3 drift items. Still open: 0 broken links, 2 TODO or FIXME notes. Nothing was merged or pushed. A human reviews every change first.
+
+Generated 2026-12-20T11:32:31.260Z by the docs drift night crew on Omega. Provider: deterministic-keyless.
+
+Pull the plug test, real local run 2026-12-20. First process killed with SIGKILL while the fixer hung. Second run resumed at the fixer. Scout completion count stayed at 1.
+{"ts":"2026-12-20T11:32:36.999Z","event":"scout.done","files":3,"broken":1,"todos":2}
+{"ts":"2026-12-20T11:32:40.347Z","event":"cycle.resume","phase":"after_superstep","next":["fixer"]}
+{"ts":"2026-12-20T11:32:40.370Z","event":"fixer.done","applied":["link README.md: ./usage.md -> ./docs/usage.md","docs index regenerated","scripts documented: start, test"]}
+{"ts":"2026-12-20T11:32:40.440Z","event":"cycle.done","status":"succeeded"}
